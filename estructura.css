@@ -1,0 +1,228 @@
+/* La ubicación de toda la web, en celular y en compu. Va con !important para que estilo.css la vista sin moverla. */
+:root {
+  --mw-espacio-1: 8px;
+  --mw-espacio-2: 16px;
+  --mw-espacio-3: 24px;
+  --mw-espacio-4: 32px;
+  --mw-espacio-5: 48px;
+  --mw-espacio-6: 64px;
+  --mw-ancho: 1200px;
+  --mw-margen: var(--mw-espacio-3);
+  --mw-aire: var(--mw-espacio-5);
+  --mw-bloques: var(--mw-espacio-4);
+  --mw-hueco: var(--mw-espacio-3);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --mw-margen: var(--mw-espacio-4);
+    --mw-aire: var(--mw-espacio-6);
+    --mw-bloques: var(--mw-espacio-5);
+  }
+}
+
+body, main {
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.mw-cabecera, .mw-seccion {
+  box-sizing: border-box !important;
+  position: relative !important;
+  display: block !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+.mw-cabecera { padding: var(--mw-espacio-2) 0 !important; }
+.mw-seccion { padding: var(--mw-aire) 0 !important; }
+
+/* El z-index lo deja arriba de la foto de fondo y de su velo. */
+.mw-contenido {
+  box-sizing: border-box !important;
+  position: relative !important;
+  z-index: 1 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center !important;
+  gap: var(--mw-bloques) !important;
+  width: min(var(--mw-ancho), 100% - 2 * var(--mw-margen)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow-wrap: break-word;
+}
+
+.mw-contenido, .mw-contenido * { text-align: center !important; }
+.mw-contenido > *, .mw-encabezado > *, .mw-pila > *, .mw-texto > *, .mw-lista > *, .mw-grilla > * { margin: 0 !important; }
+.mw-contenido h1, .mw-contenido h2, .mw-contenido h3 { text-wrap: balance; }
+.mw-contenido img, .mw-contenido video, .mw-contenido svg { max-width: 100%; }
+
+.mw-logo {
+  display: block !important;
+  max-width: 160px !important;
+  height: auto !important;
+  max-height: 96px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.mw-encabezado, .mw-pila {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center !important;
+  gap: var(--mw-espacio-2) !important;
+  width: 100% !important;
+  max-width: 780px !important;
+  padding: 0 !important;
+}
+.mw-encabezado > p, .mw-pila > p { max-width: 60ch; }
+.mw-encabezado > [data-mw-accion], .mw-pila > [data-mw-accion] { margin-top: var(--mw-espacio-1) !important; }
+
+/* Un texto largo y una lista se leen mejor con los renglones a la izquierda, dentro de una columna centrada. */
+.mw-texto {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: var(--mw-espacio-2) !important;
+  width: 100% !important;
+  max-width: 60ch !important;
+}
+.mw-lista {
+  display: grid;
+  gap: var(--mw-espacio-1);
+  width: fit-content !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  list-style: none;
+}
+.mw-contenido .mw-texto, .mw-contenido .mw-texto *,
+.mw-contenido .mw-lista, .mw-contenido .mw-lista * { text-align: left !important; }
+
+/* En una sección centrada, max-width permite achicar una foto sin correrla del eje. */
+.mw-foto {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  justify-items: center !important;
+  gap: var(--mw-espacio-1) !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+.mw-foto > :not(figcaption), .mw-foto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto !important;
+  object-fit: cover;
+}
+.mw-foto > iframe { aspect-ratio: 4 / 3; border: 0; }
+
+.mw-grilla {
+  --mw-columnas: 1;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-flow: row wrap !important;
+  justify-content: center !important;
+  align-items: stretch !important;
+  gap: var(--mw-hueco) !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+.mw-grilla > * {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex: 0 0 calc((100% - (var(--mw-columnas) - 1) * var(--mw-hueco)) / var(--mw-columnas)) !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: var(--mw-espacio-1);
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+.mw-grilla > * > * { margin-block: 0; }
+
+/* La cantidad de columnas cambia con la de recuadros: ninguno queda solo en la última fila. */
+@media (min-width: 768px) {
+  .mw-mitades, .mw-cuartos { --mw-columnas: 2; }
+  .mw-tercios { --mw-columnas: 3; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .mw-mitades > :first-child:nth-last-child(2n + 3), .mw-mitades > :first-child:nth-last-child(2n + 3) ~ *,
+  .mw-cuartos > :first-child:nth-last-child(2n + 3), .mw-cuartos > :first-child:nth-last-child(2n + 3) ~ * { --mw-columnas: 3; }
+  .mw-tercios > :first-child:nth-last-child(3n + 4), .mw-tercios > :first-child:nth-last-child(3n + 4) ~ * { --mw-columnas: 2; }
+}
+@media (min-width: 992px) {
+  .mw-cuartos { --mw-columnas: 4; }
+  .mw-mitades > :first-child:nth-last-child(2n + 3), .mw-mitades > :first-child:nth-last-child(2n + 3) ~ *,
+  .mw-cuartos > :first-child:nth-last-child(4n + 5), .mw-cuartos > :first-child:nth-last-child(4n + 5) ~ * { --mw-columnas: 3; }
+  .mw-tercios > :first-child:nth-last-child(3n + 4), .mw-tercios > :first-child:nth-last-child(3n + 4) ~ * { --mw-columnas: 4; }
+}
+
+@media (min-width: 768px) {
+  .mw-cabecera { padding: var(--mw-espacio-3) 0 !important; }
+  .mw-encabezado > [data-mw-accion], .mw-pila > [data-mw-accion] { margin-top: var(--mw-espacio-2) !important; }
+}
+
+/* Partida: en celular y tablet, la foto arriba y el texto abajo. En compu, lado a lado y a la misma altura.
+   En la portada el texto va siempre primero, con la acción a la vista. */
+.mw-portada .mw-pila { order: -2 !important; }
+@media (max-width: 991.98px) {
+  .mw-partida .mw-foto { order: -1 !important; }
+}
+@media (min-width: 992px) {
+  .mw-partida > .mw-contenido {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: center !important;
+    gap: var(--mw-espacio-5) !important;
+  }
+  .mw-partida .mw-pila { justify-items: start !important; max-width: none !important; }
+  .mw-partida .mw-pila, .mw-partida .mw-pila * { text-align: left !important; }
+  .mw-partida .mw-pila > [data-mw-accion] { text-align: center !important; }
+}
+
+.mw-a-sangre {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  object-fit: cover !important;
+}
+/* La sección entera mide 340 px en celular y 560 desde la tablet, aire incluido. */
+.mw-a-sangre + .mw-contenido { min-height: calc(340px - 2 * var(--mw-aire)) !important; align-content: center !important; }
+@media (min-width: 768px) {
+  .mw-a-sangre + .mw-contenido { min-height: calc(560px - 2 * var(--mw-aire)) !important; }
+}
+
+/* El catálogo que agrega MiWebYA, sobre el mismo eje. */
+.cat {
+  --gut: var(--mw-margen);
+  margin: 0 !important;
+  padding: var(--mw-aire) 0 !important;
+}
+.cat > .envase {
+  width: min(var(--mw-ancho), 100% - 2 * var(--mw-margen)) !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+.cat .sec__cab, .cat .sec__cab *, .cat .cat__cat, .cat .cat__como { text-align: center !important; }
+.cat .cat__texto { margin-inline: auto !important; }
+.cat .cat__info { justify-content: center !important; }
+.cat .cat__ejemplo { width: fit-content !important; max-width: 100% !important; margin-inline: auto !important; }
+@media (max-width: 899.98px) {
+  .cat .cat__tabs > :first-child { margin-left: auto !important; }
+  .cat .cat__tabs > :last-child { margin-right: auto !important; }
+}
+@media (min-width: 900px) {
+  .cat .cat__tabs { justify-content: center !important; }
+}

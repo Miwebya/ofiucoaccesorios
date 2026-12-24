@@ -1,0 +1,114 @@
+@font-face { font-family: "Bodoni Moda"; src: url("assets/fuentes/bodoni-moda-500-700-latin.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("assets/fuentes/barlow-400-latin.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url("assets/fuentes/barlow-600-latin.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --rosa: #EB87BA;
+  --turquesa: #03A8A6;
+  --tinta: #26191f;
+  --rosa-claro: #fbe8f2;
+  --turquesa-claro: #e2f4f3;
+  --blanco: #ffffff;
+  /* El espiral metálico de los cinturones elastizados. */
+  --espiral: repeating-linear-gradient(90deg, #8a6a35 0 1px, #d9b26c 1px 3px, #f8e6bb 3px 4px, #c79a50 4px 6px);
+}
+
+body {
+  background: var(--blanco);
+  color: var(--tinta);
+  font: 400 1.125rem/1.55 "Barlow", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2 {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 1.04; }
+h2 { font-size: clamp(2.125rem, 4vw, 3.375rem); line-height: 1.1; }
+h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+
+.mw-cabecera { background: #ffffff; }
+/* Recorta todo el estampado y deja solo el círculo del isotipo, que se funde con la franja blanca. */
+.mw-logo { width: 96px; object-view-box: inset(20.3% 19.9% 20.3% 20.7%); clip-path: circle(49.3%); }
+
+[data-mw-accion] {
+  display: inline-block;
+  padding: var(--mw-espacio-2) var(--mw-espacio-4);
+  border: 1px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--blanco);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color .2s, color .2s;
+}
+[data-mw-accion]:hover { background: var(--blanco); color: var(--tinta); }
+[data-mw-accion]:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; }
+
+/* Portada */
+.mw-portada { background: var(--rosa); }
+.mw-portada p { font-size: 1.25rem; line-height: 1.45; }
+.mw-portada .mw-foto { max-width: 520px; }
+.mw-portada .mw-foto img { aspect-ratio: 4 / 5; object-position: 50% 60%; }
+.mw-portada::after, .cierre::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: var(--espiral);
+}
+.mw-portada::after { bottom: 0; }
+.cierre::before { top: 0; }
+
+/* Productos */
+.mw-grilla img { display: block; width: 100%; height: auto; object-fit: cover; }
+.cinturones li, .collares li, .escote li, .pulseras li { gap: var(--mw-espacio-2); }
+.cinturones img, .escote img { aspect-ratio: 3 / 4; }
+.cinturones img { max-width: 440px; }
+.collares { background: var(--rosa-claro); }
+.collares img { aspect-ratio: 1; object-position: 50% 60%; }
+.pulseras { background: var(--turquesa); }
+.pulseras img { aspect-ratio: 1; object-position: 50% 42%; }
+.gorras .mw-foto { max-width: 520px; }
+.gorras .mw-foto img { aspect-ratio: 4 / 5; }
+
+/* Surtido sin foto */
+.surtido { background: var(--turquesa-claro); }
+.surtido li {
+  justify-content: center;
+  padding: 0 0 var(--mw-espacio-2);
+  border-bottom: 1px solid var(--turquesa);
+  font: 500 1.5rem/1.25 "Bodoni Moda", serif;
+}
+
+/* Cierre */
+.cierre { background: var(--rosa); }
+.cierre li { padding: var(--mw-espacio-3) 0 0; border-top: 1px solid var(--tinta); }
+
+@media (min-width: 768px) {
+  .surtido li { padding: var(--mw-espacio-2) var(--mw-espacio-1); }
+}
+
+/* Las piezas se mecen como colgadas de la mano y el elástico se estira. */
+@media (prefers-reduced-motion: no-preference) {
+  .colgados.mw-aparecio img { transform-origin: 50% 0; animation: mecer 1.3s ease-out both; }
+  .colgados.mw-aparecio li:nth-child(2) img { animation-delay: .12s; }
+  .colgados.mw-aparecio li:nth-child(3) img { animation-delay: .24s; }
+  .cierre.mw-aparecio::before { animation: estirar .9s cubic-bezier(.2, .8, .2, 1) both; }
+}
+@keyframes mecer {
+  0% { transform: rotate(-1.6deg); }
+  35% { transform: rotate(1deg); }
+  65% { transform: rotate(-.5deg); }
+  100% { transform: none; }
+}
+@keyframes estirar {
+  from { transform: scaleX(.35); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
